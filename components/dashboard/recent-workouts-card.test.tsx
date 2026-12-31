@@ -42,4 +42,21 @@ describe('RecentWorkoutsCard', () => {
     expect(screen.getByText('No sets logged')).toBeInTheDocument();
     expect(screen.getByText('0 sets')).toBeInTheDocument();
   });
+
+  it('uses the singular set label for one set', () => {
+    render(
+      <RecentWorkoutsCard
+        workouts={[
+          {
+            id: '1',
+            date: '2026-06-22',
+            routineName: null,
+            exerciseNames: ['Back Squat'],
+            totalSets: 1,
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByText('1 set')).toBeInTheDocument();
+  });
 });

@@ -31,7 +31,9 @@ export function RecentWorkoutsCard({ workouts }: { workouts: RecentWorkout[] }) 
               <li key={workout.id} className="text-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-medium">{formatDate(workout.date)}</span>
-                  <span className="text-muted-foreground">{workout.totalSets} sets</span>
+                  <span className="text-muted-foreground">
+                    {workout.totalSets} {workout.totalSets === 1 ? 'set' : 'sets'}
+                  </span>
                 </div>
                 <p className="text-muted-foreground">
                   {workout.routineName ? `${workout.routineName} — ` : ''}
